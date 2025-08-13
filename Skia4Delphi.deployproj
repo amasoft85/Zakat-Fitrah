@@ -1,0 +1,1604 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <Import Condition="Exists('$(BDS)\bin\CodeGear.Deployment.targets')" Project="$(BDS)\bin\CodeGear.Deployment.targets"/>
+    <ProjectExtensions>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <PropertyGroup>
+        <DeviceId Condition="'$(Platform)'=='Android'"/>
+        <DeviceId Condition="'$(Platform)'=='Android64'"/>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(Platform)'=='Win32'">
+        <DeployFile Include="$(SKIADIR)\Binary\Shared\Win32\sk4d.dll" Condition="'$(Config)'=='Debug' And '$(SKIADIR)'!=''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(SKIADIR)\Binary\Shared\Win32\sk4d.dll" Condition="'$(Config)'=='Release' And '$(SKIADIR)'!=''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="Binary\Win32\Release\Skia4Delphi.exe" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>Skia4Delphi.exe</RemoteName>
+            <DeployClass>ProjectOutput</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\sk4d.dll" Condition="'$(Config)'=='Debug' And '$(SKIADIR)'==''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\sk4d.dll" Condition="'$(Config)'=='Release' And '$(SKIADIR)'==''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+    </ItemGroup>
+    <ItemGroup Condition="'$(Platform)'=='Android64'">
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_72x72.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-hdpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon72</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_48x48.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-mdpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon48</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lamb.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lamb.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lamb.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lamb.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\panda.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>panda.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\panda.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>panda.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\splash_image_def.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\drawable\</RemoteDir>
+            <RemoteName>splash_image_def.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\splash_image_def.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable\</RemoteDir>
+            <RemoteName>splash_image_def.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_SplashImage_640x480.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-large\</RemoteDir>
+            <RemoteName>splash_image.png</RemoteName>
+            <DeployClass>Android_SplashImage640</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\wolf.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>wolf.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\wolf.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>wolf.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading5.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading5.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading5.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading5.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\styles-v35.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values-v35\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>AndroidSplashStylesV35</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\mouse.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>mouse.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\mouse.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>mouse.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\provider_paths.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\xml\</RemoteDir>
+            <RemoteName>provider_paths.xml</RemoteName>
+            <DeployClass>AndroidFileProvider</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\Skia4Delphi.classes" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\classes\</RemoteDir>
+            <RemoteName>Skia4Delphi.classes</RemoteName>
+            <DeployClass>AndroidClasses</DeployClass>
+            <Operation>64</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_192x192.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xxxhdpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon192</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_NotificationIcon_48x48.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xhdpi\</RemoteDir>
+            <RemoteName>ic_notification.png</RemoteName>
+            <DeployClass>Android_NotificationIcon48</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\persian-lorem-ipsum.txt" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>persian-lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\persian-lorem-ipsum.txt" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>persian-lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\chat-bubble.png" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>chat-bubble.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\chat-bubble.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>chat-bubble.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lorem-ipsum.txt" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lorem-ipsum.txt" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bat.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bat.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bat.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bat.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading1.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading1.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading1.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading1.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\carrots.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>carrots.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\carrots.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>carrots.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.png" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_SplashImage_470x320.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-normal\</RemoteDir>
+            <RemoteName>splash_image.png</RemoteName>
+            <DeployClass>Android_SplashImage470</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading3.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading3.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading2.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading2.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\animated.gif" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>animated.gif</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading3.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading3.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading2.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading2.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\animated.gif" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>animated.gif</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\photo.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>photo.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\photo.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>photo.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\prehistoric.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>prehistoric.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\prehistoric.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>prehistoric.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_144x144.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xxhdpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon144</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\nunito-extrabold.ttf" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>nunito-extrabold.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\nunito-extrabold.ttf" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>nunito-extrabold.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_NotificationIcon_96x96.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xxxhdpi\</RemoteDir>
+            <RemoteName>ic_notification.png</RemoteName>
+            <DeployClass>Android_NotificationIcon96</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\colors.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>colors.xml</RemoteName>
+            <DeployClass>Android_Colors</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_36x36.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-ldpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon36</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\styles.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\styles.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\values-v27\styles.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\values-v27\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\values-v27\styles.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values-v27\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\libSkia4Delphi.so" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\library\lib\arm64-v8a\</RemoteDir>
+            <RemoteName>libSkia4Delphi.so</RemoteName>
+            <DeployClass>ProjectOutput</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading4.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading4.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading4.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading4.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\AndroidManifest.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>AndroidManifest.xml</RemoteName>
+            <DeployClass>ProjectAndroidManifest</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\knight.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>knight.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\knight.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>knight.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\check.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>check.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\check.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>check.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\styles.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>AndroidSplashStyles</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading6.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading6.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading6.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading6.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\styles-v21.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values-v21\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>AndroidSplashStylesV21</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\colors-night-v21.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values-night-v21\</RemoteDir>
+            <RemoteName>colors.xml</RemoteName>
+            <DeployClass>Android_ColorsDark</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\telegram-sticker.tgs" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>telegram-sticker.tgs</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\telegram-sticker.tgs" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>telegram-sticker.tgs</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\delphi.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>delphi.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\delphi.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>delphi.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_NotificationIcon_36x36.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-hdpi\</RemoteDir>
+            <RemoteName>ic_notification.png</RemoteName>
+            <DeployClass>Android_NotificationIcon36</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\splash_image_def.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable\</RemoteDir>
+            <RemoteName>splash_image_def.xml</RemoteName>
+            <DeployClass>AndroidSplashImageDef</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Binary\Android64\Release\strings.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>strings.xml</RemoteName>
+            <DeployClass>Android_Strings</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_LauncherIcon_96x96.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xhdpi\</RemoteDir>
+            <RemoteName>ic_launcher.png</RemoteName>
+            <DeployClass>Android_LauncherIcon96</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_NotificationIcon_24x24.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-mdpi\</RemoteDir>
+            <RemoteName>ic_notification.png</RemoteName>
+            <DeployClass>Android_NotificationIcon24</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_SplashImage_960x720.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xlarge\</RemoteDir>
+            <RemoteName>splash_image.png</RemoteName>
+            <DeployClass>Android_SplashImage960</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-front.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-front.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-front.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-front.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-back.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-back.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-back.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-back.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_SplashImage_426x320.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-small\</RemoteDir>
+            <RemoteName>splash_image.png</RemoteName>
+            <DeployClass>Android_SplashImage426</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\time.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>time.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\time.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>time.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\star-nest.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>star-nest.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\star-nest.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>star-nest.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin\Artwork\Android\FM_NotificationIcon_72x72.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable-xxhdpi\</RemoteDir>
+            <RemoteName>ic_notification.png</RemoteName>
+            <DeployClass>Android_NotificationIcon72</DeployClass>
+            <Operation>1</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bonheur-royale-regular.ttf" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bonheur-royale-regular.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bonheur-royale-regular.ttf" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bonheur-royale-regular.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+    </ItemGroup>
+    <ItemGroup Condition="'$(Platform)'=='Android'">
+        <DeployFile Include="Resources\splash_image_def.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\drawable\</RemoteDir>
+            <RemoteName>splash_image_def.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\splash_image_def.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\drawable\</RemoteDir>
+            <RemoteName>splash_image_def.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lamb.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lamb.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lamb.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lamb.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\panda.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>panda.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\panda.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>panda.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\wolf.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>wolf.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\wolf.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>wolf.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading5.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading5.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading5.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading5.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\mouse.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>mouse.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\mouse.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>mouse.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\persian-lorem-ipsum.txt" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>persian-lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\persian-lorem-ipsum.txt" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>persian-lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\chat-bubble.png" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>chat-bubble.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\chat-bubble.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>chat-bubble.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lorem-ipsum.txt" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\lorem-ipsum.txt" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>lorem-ipsum.txt</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bat.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bat.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bat.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bat.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading1.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading1.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading1.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading1.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\carrots.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>carrots.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\carrots.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>carrots.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.png" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.png" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.png</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading3.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading3.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading2.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading2.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\animated.gif" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>animated.gif</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading3.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading3.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading2.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading2.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\animated.gif" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>animated.gif</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\photo.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>photo.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\photo.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>photo.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\prehistoric.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>prehistoric.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\prehistoric.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>prehistoric.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\nunito-extrabold.ttf" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>nunito-extrabold.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\nunito-extrabold.ttf" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>nunito-extrabold.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\styles.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\styles.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading4.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading4.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading4.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading4.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\knight.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>knight.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\knight.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>knight.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\check.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>check.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\check.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>check.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading6.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading6.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\loading6.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>loading6.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\telegram-sticker.tgs" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>telegram-sticker.tgs</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\telegram-sticker.tgs" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>telegram-sticker.tgs</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\values-v27\styles.xml" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\res\values-v27\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="Resources\values-v27\styles.xml" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\res\values-v27\</RemoteDir>
+            <RemoteName>styles.xml</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\delphi.svg" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>delphi.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\delphi.svg" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>delphi.svg</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.json" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\rocket.json" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>rocket.json</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\golden-pheasant.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>golden-pheasant.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-front.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-front.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-front.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-front.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-back.webp" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-back.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\deck-card-back.webp" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>deck-card-back.webp</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\time.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>time.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\time.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>time.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\star-nest.sksl" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>star-nest.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\RuntimeEffects Shaders\star-nest.sksl" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\RuntimeEffects Shaders\</RemoteDir>
+            <RemoteName>star-nest.sksl</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bonheur-royale-regular.ttf" Condition="'$(Config)'=='Debug'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bonheur-royale-regular.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+        <DeployFile Include="..\..\..\Assets\bonheur-royale-regular.ttf" Condition="'$(Config)'=='Release'">
+            <RemoteDir>Skia4Delphi\assets\internal\</RemoteDir>
+            <RemoteName>bonheur-royale-regular.ttf</RemoteName>
+            <DeployClass>File</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+        </DeployFile>
+    </ItemGroup>
+    <ItemGroup Condition="'$(Platform)'=='Win64'">
+        <DeployFile Include="$(SKIADIR)\Binary\Shared\Win64\sk4d.dll" Condition="'$(Config)'=='Debug' And '$(SKIADIR)'!=''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(SKIADIR)\Binary\Shared\Win64\sk4d.dll" Condition="'$(Config)'=='Release' And '$(SKIADIR)'!=''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin64\sk4d.dll" Condition="'$(Config)'=='Debug' And '$(SKIADIR)'==''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+        <DeployFile Include="$(BDS)\bin64\sk4d.dll" Condition="'$(Config)'=='Release' And '$(SKIADIR)'==''">
+            <RemoteDir>Skia4Delphi\</RemoteDir>
+            <RemoteName>sk4d.dll</RemoteName>
+            <DeployClass>Skia</DeployClass>
+            <Operation>0</Operation>
+            <LocalCommand/>
+            <RemoteCommand/>
+            <Overwrite>True</Overwrite>
+            <Required>True</Required>
+        </DeployFile>
+    </ItemGroup>
+    <ItemGroup Condition="'$(Platform)'=='Win64x'"/>
+</Project>
